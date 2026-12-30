@@ -1,0 +1,7 @@
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--accessibility-bg, #d8c9a3);
+  color: var(--accessibility-fg, #211a12);
+}
