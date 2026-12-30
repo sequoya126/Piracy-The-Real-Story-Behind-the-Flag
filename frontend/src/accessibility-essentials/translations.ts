@@ -1,0 +1,71 @@
+export type Language = 'en' | 'fr'
+
+export type Translation = {
+  documentTitle: string
+  heading: string
+  placeholder: string
+  openSite: string
+  about: string
+  aboutStory: string
+  aboutDisclaimer: string
+  close: string
+  footerRights: string
+  nightMode: string
+  colours: string
+  backgroundColour: string
+  textColour: string
+  resetColours: string
+  language: string
+  switchToEnglish: string
+  switchToFrench: string
+  contrastWarning: (ratio: string) => string
+}
+
+export const translations: Record<Language, Translation> = {
+  en: {
+    documentTitle: 'Piracy: The Real Story Behind the Flag',
+    heading: 'Piracy: The Real Story Behind the Flag',
+    placeholder: 'The website goes here.',
+    openSite: 'Open the site',
+    about: 'About',
+    aboutStory:
+      'Here are two plain sentences for the About popup of a personal website about the history of pirates:\n\n1.  I’ve spent a lifetime exploring the tales of daring captains and hidden treasures.\n2.  I’m fascinated by the stories of those who sailed the seas and challenged the law.',
+    aboutDisclaimer:
+      'AI helped write the code and text and find sources. Historical claims are to be checked against cited sources.',
+    close: 'Close',
+    footerRights: '© 2026 Sequoya. All rights reserved.',
+    nightMode: 'Night mode',
+    colours: 'Colours',
+    backgroundColour: 'Background colour',
+    textColour: 'Text colour',
+    resetColours: 'Reset',
+    language: 'Language',
+    switchToEnglish: 'Switch to English',
+    switchToFrench: 'Switch to French',
+    contrastWarning: (ratio) =>
+      `Low contrast (${ratio}:1). Choose colours with at least 4.5:1 contrast.`,
+  },
+  fr: {
+    documentTitle: 'La piraterie : la véritable histoire derrière le drapeau',
+    heading: 'La piraterie : la véritable histoire derrière le drapeau',
+    placeholder: 'Le site web se trouvera ici.',
+    openSite: 'Ouvrir le site',
+    about: 'À propos',
+    aboutStory:
+      'Voici deux phrases simples pour la fenêtre « À propos » d’un site personnel consacré à l’histoire des pirates :\n\n1.  J’ai passé ma vie à explorer les récits de capitaines audacieux et de trésors cachés.\n2.  Je suis fasciné par les histoires de ceux qui ont navigué sur les mers et défié la loi.',
+    aboutDisclaimer:
+      'L’IA a aidé à rédiger le code et le texte et à trouver des sources. Les affirmations historiques doivent être vérifiées à l’aide des sources citées.',
+    close: 'Fermer',
+    footerRights: '© 2026 Sequoya. Tous droits réservés.',
+    nightMode: 'Mode nuit',
+    colours: 'Couleurs',
+    backgroundColour: 'Couleur de fond',
+    textColour: 'Couleur du texte',
+    resetColours: 'Réinitialiser',
+    language: 'Langue',
+    switchToEnglish: 'Passer en anglais',
+    switchToFrench: 'Passer en français',
+    contrastWarning: (ratio) =>
+      `Contraste insuffisant (${ratio}:1). Choisissez des couleurs avec un contraste d’au moins 4,5:1.`,
+  },
+}
