@@ -1,4 +1,5 @@
-import About from './About'
+import About, { type AboutHandle } from './About'
+import Navbar from './Navbar'
 import AccessibilityControls from './accessibility-essentials/AccessibilityControls'
 import Footer from './accessibility-essentials/Footer'
 import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
@@ -139,6 +140,7 @@ const buttonStyle: CSSProperties = {
 }
 
 export default function App() {
+  const aboutRef = useRef<AboutHandle>(null)
   const { t } = useAccessibility()
   const [phase, setPhase] = useState<Phase>('waiting')
 
@@ -160,9 +162,10 @@ export default function App() {
         style={pageStyle}
         aria-hidden={phase === 'waiting' ? true : undefined}
       >
+        <Navbar onAbout={() => aboutRef.current?.open()} />
         <h1>{t.heading}</h1>
         <p>{t.placeholder}</p>
-        <About />
+        <About ref={aboutRef} />
         <Footer />
       </main>
 

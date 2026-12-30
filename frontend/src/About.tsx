@@ -1,8 +1,11 @@
-import { useRef } from 'react'
+import { forwardRef, useImperativeHandle, useRef } from 'react'
 import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
 
-export default function About() {
+export type AboutHandle = { open: () => void }
+
+const About = forwardRef<AboutHandle>(function About(_, ref) {
   const box = useRef<HTMLDialogElement>(null)
+  useImperativeHandle(ref, () => ({ open: () => box.current?.showModal() }))
   const { t } = useAccessibility()
   return (
     <>
@@ -23,4 +26,6 @@ export default function About() {
       </dialog>
     </>
   )
-}
+})
+
+export default About
