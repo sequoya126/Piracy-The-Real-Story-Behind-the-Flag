@@ -1,5 +1,6 @@
 import About, { type AboutHandle } from './About'
 import Navbar from './Navbar'
+import ScrollIndicator from './scrollbar/ScrollIndicator'
 import AccessibilityControls from './accessibility-essentials/AccessibilityControls'
 import Footer from './accessibility-essentials/Footer'
 import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
@@ -231,6 +232,7 @@ export default function App() {
       )}
 
       <AccessibilityControls />
+      <ScrollIndicator active={phase === 'done'} />
     </>
   )
 }
