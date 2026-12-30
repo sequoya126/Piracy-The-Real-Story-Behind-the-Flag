@@ -1,0 +1,30 @@
+{
+  "id": "02-navbar",
+  "type": "navbar",
+  "title": "Add a responsive placeholder navbar",
+  "commit_message": "Add responsive placeholder navbar with About trigger",
+  "prompt": "Choose short placeholder labels for a website navbar. Return only a JSON object with exactly five string keys: logo, about, cta, more, profile. Use plain English placeholder text, at most 30 characters each, with no angle brackets. The about label must be exactly \"About\". Do not include URLs or links.",
+  "output_format": {
+    "media_type": "application/json",
+    "keys": ["logo", "about", "cta", "more", "profile"],
+    "example": {
+      "logo": "Piracy",
+      "about": "About",
+      "cta": "Explore",
+      "more": "More",
+      "profile": "Profile"
+    }
+  },
+  "validation": {
+    "description": "Exactly five non-empty strings up to 30 characters, no control characters or angle brackets; about must equal About.",
+    "exact_keys": ["logo", "about", "cta", "more", "profile"],
+    "max_length": 30,
+    "required_exact": {"about": "About"}
+  },
+  "allowed_files": [
+    "frontend/src/Navbar.tsx",
+    "frontend/src/About.tsx",
+    "frontend/src/App.tsx"
+  ],
+  "max_tokens": 160
+}

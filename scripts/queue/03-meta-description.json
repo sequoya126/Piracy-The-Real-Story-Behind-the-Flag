@@ -1,0 +1,24 @@
+{
+  "id": "03-meta-description",
+  "type": "meta_description",
+  "title": "Add a meta description",
+  "commit_message": "Add model-chosen meta description",
+  "rationale": "Chosen as the small, low-risk task: it adds one plain metadata tag in frontend/index.html, cannot affect layout or interactive behaviour, is easy to validate with a length and character check, and is trivial to restore if it fails.",
+  "prompt": "Write one plain English meta description for a personal website about the history of pirates. Return only a JSON object with one key, description, whose value is a single sentence of 40 to 160 characters. Do not use angle brackets, double quotes, or line breaks.",
+  "output_format": {
+    "media_type": "application/json",
+    "keys": ["description"],
+    "example": {
+      "description": "Explore the real history of piracy, from legendary captains to the stories behind the flag."
+    }
+  },
+  "validation": {
+    "description": "Exactly one string key named description, 40 to 160 characters, no angle brackets, double quotes, or control characters.",
+    "exact_keys": ["description"],
+    "min_length": 40,
+    "max_length": 160,
+    "forbidden_chars": "<>\"\n\r\t"
+  },
+  "allowed_files": ["frontend/index.html"],
+  "max_tokens": 120
+}
