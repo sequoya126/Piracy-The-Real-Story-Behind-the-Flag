@@ -4,6 +4,7 @@ export type Translation = {
   documentTitle: string
   heading: string
   placeholder: string
+  heroImageAlt: string
   openSite: string
   about: string
   aboutStory: string
@@ -26,6 +27,7 @@ export const translations: Record<Language, Translation> = {
     documentTitle: 'Piracy: The Real Story Behind the Flag',
     heading: 'Piracy: The Real Story Behind the Flag',
     placeholder: 'The website goes here.',
+    heroImageAlt: 'Historical image illustrating the truth about pirates',
     openSite: 'Open the site',
     about: 'About',
     aboutStory:
@@ -49,6 +51,7 @@ export const translations: Record<Language, Translation> = {
     documentTitle: 'La piraterie : la véritable histoire derrière le drapeau',
     heading: 'La piraterie : la véritable histoire derrière le drapeau',
     placeholder: 'Le site web se trouvera ici.',
+    heroImageAlt: 'Image historique illustrant la vérité sur les pirates',
     openSite: 'Ouvrir le site',
     about: 'À propos',
     aboutStory:
