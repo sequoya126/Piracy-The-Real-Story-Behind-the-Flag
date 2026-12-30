@@ -1,3 +1,4 @@
+import About from './About'
 import {
   useCallback,
   useEffect,
@@ -157,6 +158,7 @@ export default function App() {
       >
         <h1>Piracy: The Real Story Behind the Flag</h1>
         <p>The website goes here.</p>
+        <About />
       </main>
 
       {phase !== 'done' && (
