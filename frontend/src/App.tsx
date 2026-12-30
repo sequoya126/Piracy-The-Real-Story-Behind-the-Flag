@@ -1,4 +1,7 @@
 import About from './About'
+import AccessibilityControls from './accessibility-essentials/AccessibilityControls'
+import Footer from './accessibility-essentials/Footer'
+import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
 import {
   useCallback,
   useEffect,
@@ -117,8 +120,8 @@ const pageStyle: CSSProperties = {
   display: 'grid',
   placeContent: 'center',
   textAlign: 'center',
-  background: '#d8c9a3',
-  color: '#211a12',
+  background: 'var(--accessibility-bg, #d8c9a3)',
+  color: 'var(--accessibility-fg, #211a12)',
   fontFamily: 'Georgia, serif',
 }
 
@@ -136,6 +139,7 @@ const buttonStyle: CSSProperties = {
 }
 
 export default function App() {
+  const { t } = useAccessibility()
   const [phase, setPhase] = useState<Phase>('waiting')
 
   const finishOpening = useCallback(() => {
@@ -156,9 +160,10 @@ export default function App() {
         style={pageStyle}
         aria-hidden={phase === 'waiting' ? true : undefined}
       >
-        <h1>Piracy: The Real Story Behind the Flag</h1>
-        <p>The website goes here.</p>
+        <h1>{t.heading}</h1>
+        <p>{t.placeholder}</p>
         <About />
+        <Footer />
       </main>
 
       {phase !== 'done' && (
@@ -170,11 +175,13 @@ export default function App() {
               type="button"
               style={buttonStyle}
               onClick={open}
-              aria-label="Open the site"
+              aria-label={t.openSite}
             />
           )}
         </div>
       )}
+
+      <AccessibilityControls />
     </>
   )
 }
