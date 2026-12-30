@@ -1,0 +1,37 @@
+{
+  "id": "01-colours",
+  "type": "colours",
+  "title": "Replace the mustard yellow theme",
+  "commit_message": "Replace mustard yellow theme with model-chosen colours",
+  "prompt": "Pick a new accessible colour theme for a pirate-history website, replacing the old mustard yellow background (#d8c9a3) and dark brown text (#211a12). Return only a JSON object with three keys: background, text, accent. Each value must be a 6-digit hex colour like #1a2b3c. The text colour must have at least 4.5:1 contrast against the background. The accent colour must also have at least 4.5:1 contrast against the background. Do not reuse the old mustard colours.",
+  "output_format": {
+    "media_type": "application/json",
+    "keys": ["background", "text", "accent"],
+    "example": {
+      "background": "#f4f1ea",
+      "text": "#1f2933",
+      "accent": "#8a3b12"
+    }
+  },
+  "validation": {
+    "description": "Exactly three valid 6-digit hex colours; text/background and accent/background contrast must be >= 4.5:1; old mustard values are rejected.",
+    "exact_keys": ["background", "text", "accent"],
+    "hex_pattern": "^#[0-9a-fA-F]{6}$",
+    "min_contrast": 4.5,
+    "contrast_pairs": [
+      ["background", "text"],
+      ["background", "accent"]
+    ],
+    "forbidden_values": {
+      "background": ["#d8c9a3"],
+      "text": ["#211a12"]
+    }
+  },
+  "allowed_files": [
+    "frontend/src/App.tsx",
+    "frontend/src/About.tsx",
+    "frontend/index.html",
+    "frontend/src/accessibility-essentials/AccessibilityProvider.tsx"
+  ],
+  "max_tokens": 160
+}
