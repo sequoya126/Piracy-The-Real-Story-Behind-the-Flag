@@ -1,8 +1,3 @@
-git switch main && git pull
-mkdir -p infra/agent
-scp mini:about.py infra/agent/
-
-cat > infra/agent/footer.py <<'EOF'
 import json, os, pathlib, re, subprocess, urllib.request
 
 os.chdir(pathlib.Path(__file__).resolve().parents[1])
@@ -38,8 +33,3 @@ if "<Footer />" not in app:
 git("add", "frontend/src/Footer.tsx", "frontend/src/App.tsx")
 git("commit", "-m", "Add footer (local AI draft)")
 git("push", "-f", "origin", "ai/footer")
-EOF
-
-printf '#!/bin/sh\ncd "$(dirname "$0")" && exec python3 "$1.py"\n' > infra/agent/run.sh
-chmod +x infra/agent/run.sh
-git add infra/agent && git commit -m "Add agent scripts" && git push
