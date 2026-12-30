@@ -1,0 +1,119 @@
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--accessibility-accent, var(--accessibility-fg, #211a12))
+    var(--accessibility-bg, #d8c9a3);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--accessibility-bg, #d8c9a3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accessibility-accent, var(--accessibility-fg, #211a12));
+  border: 2px solid var(--accessibility-bg, #d8c9a3);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.15);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--accessibility-bg, #d8c9a3);
+}
+
+.scroll-indicator {
+  position: fixed;
+  top: 4.5rem;
+  right: 14px;
+  bottom: 4.5rem;
+  z-index: 400;
+  width: 10px;
+  box-sizing: border-box;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(8px);
+  transition: opacity 220ms ease, transform 220ms ease, visibility 220ms ease;
+}
+
+.scroll-indicator::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--accessibility-fg, #211a12);
+  opacity: 0.16;
+  transform: translateX(-50%);
+}
+
+.scroll-indicator.is-visible {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(0);
+  animation: scroll-indicator-in 420ms ease-out both;
+}
+
+.scroll-indicator__thumb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 6px;
+  min-height: 28px;
+  border-radius: 999px;
+  background: var(--accessibility-accent, var(--accessibility-fg, #211a12));
+  opacity: 0.66;
+  transform: translateX(-50%);
+  transition: height 120ms linear, transform 120ms linear, opacity 220ms ease;
+  will-change: transform, height;
+}
+
+.scroll-indicator.is-scrolling .scroll-indicator__thumb {
+  opacity: 1;
+}
+
+@keyframes scroll-indicator-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 480px) {
+  .scroll-indicator {
+    top: 5.5rem;
+    right: 8px;
+    bottom: 4.75rem;
+    width: 8px;
+  }
+
+  .scroll-indicator__thumb {
+    width: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-indicator,
+  .scroll-indicator.is-visible {
+    animation: none !important;
+    transition: none !important;
+    transform: none;
+  }
+
+  .scroll-indicator__thumb {
+    transition: none !important;
+  }
+}
