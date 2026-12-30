@@ -5,7 +5,7 @@ scp mini:about.py infra/agent/
 cat > infra/agent/footer.py <<'EOF'
 import json, os, pathlib, re, subprocess, urllib.request
 
-os.chdir(pathlib.Path(__file__).resolve().parents[2])
+os.chdir(pathlib.Path(__file__).resolve().parents[1])
 def git(*a): subprocess.run(["git", *a], check=True)
 git("switch", "main"); git("pull"); git("switch", "-C", "ai/footer")
 
