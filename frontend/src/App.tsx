@@ -3,6 +3,7 @@ import Navbar from './Navbar'
 import AccessibilityControls from './accessibility-essentials/AccessibilityControls'
 import Footer from './accessibility-essentials/Footer'
 import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
+import './page.css'
 import {
   useCallback,
   useEffect,
@@ -115,15 +116,50 @@ function Flag({
 }
 
 const pageStyle: CSSProperties = {
-  position: 'fixed',
-  inset: 0,
-  overflow: 'auto',
-  display: 'grid',
-  placeContent: 'center',
+  minHeight: '100vh',
+  width: '100%',
+  boxSizing: 'border-box',
   textAlign: 'center',
   background: 'var(--accessibility-bg, #d8c9a3)',
   color: 'var(--accessibility-fg, #211a12)',
   fontFamily: 'Georgia, serif',
+}
+
+const heroStyle: CSSProperties = {
+  position: 'relative',
+  width: '100%',
+  height: '68vh',
+  minHeight: '20rem',
+  maxHeight: '52rem',
+  overflow: 'hidden',
+  background: 'linear-gradient(180deg, #2a2118 0%, #17120d 100%)',
+}
+
+const heroImageStyle: CSSProperties = {
+  display: 'block',
+  width: '100%',
+  height: '100%',
+  objectFit: 'cover',
+  objectPosition: 'center 38%',
+}
+
+const heroShadeStyle: CSSProperties = {
+  position: 'absolute',
+  inset: 0,
+  pointerEvents: 'none',
+  background:
+    'linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, transparent 45%, rgba(0, 0, 0, 0.32) 100%)',
+}
+
+const contentStyle: CSSProperties = {
+  width: '100%',
+  maxWidth: '60rem',
+  margin: '0 auto',
+  boxSizing: 'border-box',
+  padding: '2rem 1.25rem 6rem',
+  display: 'grid',
+  justifyItems: 'center',
+  gap: '1rem',
 }
 
 const buttonStyle: CSSProperties = {
@@ -163,14 +199,24 @@ export default function App() {
         aria-hidden={phase === 'waiting' ? true : undefined}
       >
         <Navbar onAbout={() => aboutRef.current?.open()} />
-        <h1>{t.heading}</h1>
-        <p>{t.placeholder}</p>
-        <About ref={aboutRef} />
+        <section style={heroStyle}>
+          <img
+            src="/images/TheTurthAboutPirates_IMG.jpeg"
+            alt={t.heroImageAlt}
+            style={heroImageStyle}
+          />
+          <div aria-hidden="true" style={heroShadeStyle} />
+        </section>
+        <section style={contentStyle}>
+          <h1>{t.heading}</h1>
+          <p>{t.placeholder}</p>
+          <About ref={aboutRef} />
+        </section>
         <Footer />
       </main>
 
       {phase !== 'done' && (
-        <div style={{ position: 'fixed', inset: 0 }}>
+        <div style={{ position: 'fixed', inset: 0, zIndex: 900 }}>
           <Flag leaving={phase === 'leaving'} onGone={finishOpening} />
 
           {phase === 'waiting' && (
