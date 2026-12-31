@@ -12,6 +12,9 @@ export type Translation = {
   profile: string
   profilePlaceholder: string
   features: string
+  addReview: string
+  viewReviews: string
+  featureComingSoon: string
   close: string
   footerRights: string
   nightMode: string
@@ -40,6 +43,9 @@ export const translations: Record<Language, Translation> = {
     profile: 'Profile',
     profilePlaceholder: 'Your profile and reviews will appear here.',
     features: 'Features',
+    addReview: 'Add Review',
+    viewReviews: 'View Reviews',
+    featureComingSoon: 'This feature will be available soon.',
     close: 'Close',
     footerRights: '© 2026 Sequoya. All rights reserved.',
     nightMode: 'Night mode',
@@ -67,6 +73,9 @@ export const translations: Record<Language, Translation> = {
     profile: 'Profil',
     profilePlaceholder: 'Votre profil et vos avis apparaîtront ici.',
     features: 'Fonctionnalités',
+    addReview: 'Ajouter un avis',
+    viewReviews: 'Voir les avis',
+    featureComingSoon: 'Cette fonctionnalité sera bientôt disponible.',
     close: 'Fermer',
     footerRights: '© 2026 Sequoya. Tous droits réservés.',
     nightMode: 'Mode nuit',
