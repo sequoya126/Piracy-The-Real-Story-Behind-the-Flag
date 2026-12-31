@@ -43,6 +43,7 @@ export type Translation = {
   mainNavigation: string
   imageGallery: string
   galleryImageAlt: string
+  noImagesAvailable: string
   close: string
   footerRights: string
   nightMode: string
@@ -104,6 +105,7 @@ export const translations: Record<Language, Translation> = {
     mainNavigation: 'Main navigation',
     imageGallery: 'Image gallery',
     galleryImageAlt: 'An illustration introducing the history of piracy',
+    noImagesAvailable: 'No images available.',
     close: 'Close',
     footerRights: '© 2026 Sequoya. All rights reserved.',
     nightMode: 'Night mode',
@@ -165,6 +167,7 @@ export const translations: Record<Language, Translation> = {
     imageGallery: 'Galerie d’images',
     galleryImageAlt:
       'Une illustration présentant l’histoire de la piraterie',
+    noImagesAvailable: 'Aucune image disponible.',
     close: 'Fermer',
     footerRights: '© 2026 Sequoya. Tous droits réservés.',
     nightMode: 'Mode nuit',

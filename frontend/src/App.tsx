@@ -239,7 +239,11 @@ export default function App() {
         <section style={contentStyle}>
           <h1>{t.heading}</h1>
           <p>{t.placeholder}</p>
-          <ImageGallery title={t.imageGallery} images={galleryImages} />
+          <ImageGallery
+            title={t.imageGallery}
+            images={galleryImages}
+            emptyMessage={t.noImagesAvailable}
+          />
           <About ref={aboutRef} />
           <Profile
             ref={profileRef}

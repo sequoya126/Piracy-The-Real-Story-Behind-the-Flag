@@ -10,6 +10,7 @@ import Dialog, {
   dialogButtonStyle,
   type DialogHandle,
 } from './Dialog'
+import EmptyState from './EmptyState'
 import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
 import { loadReviews, type Review } from './reviewStore'
 
@@ -66,9 +67,7 @@ const ViewReviews = forwardRef<ViewReviewsHandle>(function ViewReviews(_, ref) {
       </h2>
 
       {savedReviews.length === 0 ? (
-        <p role="status" style={{ margin: 0 }}>
-          {t.noReviewsYet}
-        </p>
+        <EmptyState>{t.noReviewsYet}</EmptyState>
       ) : (
         <section aria-label={t.viewReviews} style={listStyle}>
           {savedReviews.map((review) => (
