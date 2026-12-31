@@ -15,6 +15,12 @@
 - Make small, reviewable commits.
 - Report the branch, commit, and changed files when finished.
 
+## Tickets
+
+- Read tickets from `scripts/tickets/OpenCode/open/`.
+- While a ticket is in progress, it may be moved to `scripts/tickets/OpenCode/pending/`.
+- When committing the finished work, move the ticket file to `scripts/tickets/OpenCode/closed/` in the same commit.
+
 ## Dependencies and safety
 
 - Do not install, update, or remove dependencies unless the ticket explicitly allows it.
