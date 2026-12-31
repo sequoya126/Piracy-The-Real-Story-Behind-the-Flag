@@ -11,7 +11,6 @@ const sectionStyle: CSSProperties = {
   boxSizing: 'border-box',
   padding: '2.25rem 0',
   borderTop: '1px solid currentColor',
-  scrollMarginTop: '4.5rem',
   textAlign: 'left',
 }
 
@@ -26,7 +25,12 @@ const bodyStyle: CSSProperties = {
 
 export default function ContentSection({ id, title, body }: ContentSectionData) {
   return (
-    <section id={id} aria-labelledby={`${id}-heading`} style={sectionStyle}>
+    <section
+      id={id}
+      aria-labelledby={`${id}-heading`}
+      className="content-section"
+      style={sectionStyle}
+    >
       <h2 id={`${id}-heading`} style={headingStyle}>
         {title}
       </h2>

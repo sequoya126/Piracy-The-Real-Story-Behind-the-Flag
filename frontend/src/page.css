@@ -2,8 +2,27 @@ html,
 body {
   margin: 0;
   padding: 0;
+  max-width: 100%;
   background: var(--accessibility-bg, #d8c9a3);
   color: var(--accessibility-fg, #211a12);
+}
+
+body {
+  overflow-wrap: break-word;
+}
+
+img {
+  max-width: 100%;
+}
+
+.content-section {
+  scroll-margin-top: 5rem;
+}
+
+@media (max-width: 480px) {
+  .content-section {
+    scroll-margin-top: 10rem;
+  }
 }
 
 .navbar-button:focus-visible,

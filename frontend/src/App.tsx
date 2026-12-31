@@ -134,9 +134,7 @@ const pageStyle: CSSProperties = {
 const heroStyle: CSSProperties = {
   position: 'relative',
   width: '100%',
-  height: '68vh',
-  minHeight: '20rem',
-  maxHeight: '52rem',
+  height: 'clamp(11rem, 45vw, 34rem)',
   overflow: 'hidden',
   background: 'linear-gradient(180deg, #2a2118 0%, #17120d 100%)',
 }

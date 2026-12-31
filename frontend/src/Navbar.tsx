@@ -2,17 +2,16 @@ import type { CSSProperties } from 'react'
 import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
 
 const navStyle: CSSProperties = {
-  position: 'fixed',
+  position: 'sticky',
   top: 0,
-  left: 0,
-  right: 0,
   zIndex: 500,
+  width: '100%',
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
   justifyContent: 'space-between',
   gap: '0.5rem 1rem',
-  padding: '0.75rem 1rem',
+  padding: '0.75rem 4.75rem 0.75rem 1rem',
   boxSizing: 'border-box',
   background: 'var(--accessibility-bg, #fffaf0)',
   color: 'var(--accessibility-fg, #211a12)',
