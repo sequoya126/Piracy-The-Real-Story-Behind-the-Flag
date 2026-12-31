@@ -27,6 +27,32 @@ html {
   background: var(--accessibility-bg, #d8c9a3);
 }
 
+.scroll-progress-line {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 600;
+  height: 3px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.scroll-progress-line.is-visible {
+  opacity: 1;
+}
+
+.scroll-progress-line__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--accessibility-accent, var(--accessibility-fg, #211a12));
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
 .scroll-indicator {
   position: fixed;
   top: 4.5rem;
@@ -106,6 +132,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .scroll-progress-line,
   .scroll-indicator,
   .scroll-indicator.is-visible {
     animation: none !important;
