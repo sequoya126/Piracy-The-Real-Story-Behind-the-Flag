@@ -3,6 +3,7 @@ import AddReview, { type AddReviewHandle } from './AddReview'
 import Navbar from './Navbar'
 import Profile, { type ProfileHandle } from './Profile'
 import ScrollIndicator from './scrollbar/ScrollIndicator'
+import ViewReviews, { type ViewReviewsHandle } from './ViewReviews'
 import AccessibilityControls from './accessibility-essentials/AccessibilityControls'
 import Footer from './accessibility-essentials/Footer'
 import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
@@ -182,6 +183,7 @@ export default function App() {
   const aboutRef = useRef<AboutHandle>(null)
   const profileRef = useRef<ProfileHandle>(null)
   const addReviewRef = useRef<AddReviewHandle>(null)
+  const viewReviewsRef = useRef<ViewReviewsHandle>(null)
   const { t } = useAccessibility()
   const [phase, setPhase] = useState<Phase>('waiting')
 
@@ -208,6 +210,7 @@ export default function App() {
           onProfile={() => profileRef.current?.open()}
         />
         <AddReview ref={addReviewRef} />
+        <ViewReviews ref={viewReviewsRef} />
         <section style={heroStyle}>
           <img
             src="/images/TheTurthAboutPirates_IMG.jpeg"
@@ -225,6 +228,10 @@ export default function App() {
             onAddReview={() => {
               profileRef.current?.close()
               window.requestAnimationFrame(() => addReviewRef.current?.open())
+            }}
+            onViewReviews={() => {
+              profileRef.current?.close()
+              window.requestAnimationFrame(() => viewReviewsRef.current?.open())
             }}
           />
         </section>

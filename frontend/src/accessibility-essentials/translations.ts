@@ -22,6 +22,12 @@ export type Translation = {
   reviewNameRequired: string
   reviewTextRequired: string
   reviewSaved: string
+  noReviewsYet: string
+  sampleReviews: string
+  sampleReview: string
+  sampleReviewer: string
+  sampleReviewOne: string
+  sampleReviewTwo: string
   close: string
   footerRights: string
   nightMode: string
@@ -60,6 +66,14 @@ export const translations: Record<Language, Translation> = {
     reviewNameRequired: 'Please enter your name.',
     reviewTextRequired: 'Please enter a review.',
     reviewSaved: 'Your review has been saved.',
+    noReviewsYet: 'No reviews yet.',
+    sampleReviews: 'Sample reviews',
+    sampleReview: 'Sample',
+    sampleReviewer: 'Sample reviewer',
+    sampleReviewOne:
+      'This is a placeholder review shown until saved reviews are available.',
+    sampleReviewTwo:
+      'Use Add Review to save your own review on this device.',
     close: 'Close',
     footerRights: '© 2026 Sequoya. All rights reserved.',
     nightMode: 'Night mode',
@@ -97,6 +111,14 @@ export const translations: Record<Language, Translation> = {
     reviewNameRequired: 'Veuillez saisir votre nom.',
     reviewTextRequired: 'Veuillez saisir un avis.',
     reviewSaved: 'Votre avis a été enregistré.',
+    noReviewsYet: 'Aucun avis pour le moment.',
+    sampleReviews: 'Avis exemples',
+    sampleReview: 'Exemple',
+    sampleReviewer: 'Lecteur exemple',
+    sampleReviewOne:
+      'Ceci est un avis fictif affiché en attendant des avis enregistrés.',
+    sampleReviewTwo:
+      'Utilisez Ajouter un avis pour enregistrer votre propre avis sur cet appareil.',
     close: 'Fermer',
     footerRights: '© 2026 Sequoya. Tous droits réservés.',
     nightMode: 'Mode nuit',
