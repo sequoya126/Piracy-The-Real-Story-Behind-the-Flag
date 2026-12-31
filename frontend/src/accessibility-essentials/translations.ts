@@ -15,6 +15,13 @@ export type Translation = {
   addReview: string
   viewReviews: string
   featureComingSoon: string
+  reviewName: string
+  reviewText: string
+  save: string
+  cancel: string
+  reviewNameRequired: string
+  reviewTextRequired: string
+  reviewSaved: string
   close: string
   footerRights: string
   nightMode: string
@@ -46,6 +53,13 @@ export const translations: Record<Language, Translation> = {
     addReview: 'Add Review',
     viewReviews: 'View Reviews',
     featureComingSoon: 'This feature will be available soon.',
+    reviewName: 'Name',
+    reviewText: 'Review',
+    save: 'Save',
+    cancel: 'Cancel',
+    reviewNameRequired: 'Please enter your name.',
+    reviewTextRequired: 'Please enter a review.',
+    reviewSaved: 'Your review has been saved.',
     close: 'Close',
     footerRights: '© 2026 Sequoya. All rights reserved.',
     nightMode: 'Night mode',
@@ -76,6 +90,13 @@ export const translations: Record<Language, Translation> = {
     addReview: 'Ajouter un avis',
     viewReviews: 'Voir les avis',
     featureComingSoon: 'Cette fonctionnalité sera bientôt disponible.',
+    reviewName: 'Nom',
+    reviewText: 'Avis',
+    save: 'Enregistrer',
+    cancel: 'Annuler',
+    reviewNameRequired: 'Veuillez saisir votre nom.',
+    reviewTextRequired: 'Veuillez saisir un avis.',
+    reviewSaved: 'Votre avis a été enregistré.',
     close: 'Fermer',
     footerRights: '© 2026 Sequoya. Tous droits réservés.',
     nightMode: 'Mode nuit',

@@ -1,4 +1,5 @@
 import About, { type AboutHandle } from './About'
+import AddReview, { type AddReviewHandle } from './AddReview'
 import Navbar from './Navbar'
 import Profile, { type ProfileHandle } from './Profile'
 import ScrollIndicator from './scrollbar/ScrollIndicator'
@@ -180,6 +181,7 @@ const buttonStyle: CSSProperties = {
 export default function App() {
   const aboutRef = useRef<AboutHandle>(null)
   const profileRef = useRef<ProfileHandle>(null)
+  const addReviewRef = useRef<AddReviewHandle>(null)
   const { t } = useAccessibility()
   const [phase, setPhase] = useState<Phase>('waiting')
 
@@ -205,6 +207,7 @@ export default function App() {
           onAbout={() => aboutRef.current?.open()}
           onProfile={() => profileRef.current?.open()}
         />
+        <AddReview ref={addReviewRef} />
         <section style={heroStyle}>
           <img
             src="/images/TheTurthAboutPirates_IMG.jpeg"
@@ -217,7 +220,13 @@ export default function App() {
           <h1>{t.heading}</h1>
           <p>{t.placeholder}</p>
           <About ref={aboutRef} />
-          <Profile ref={profileRef} />
+          <Profile
+            ref={profileRef}
+            onAddReview={() => {
+              profileRef.current?.close()
+              window.requestAnimationFrame(() => addReviewRef.current?.open())
+            }}
+          />
         </section>
         <Footer />
       </main>
