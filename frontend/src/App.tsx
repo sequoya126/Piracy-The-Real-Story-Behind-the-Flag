@@ -275,6 +275,7 @@ export default function App() {
           {phase === 'waiting' && (
             <button
               type="button"
+              className="open-site-button"
               style={buttonStyle}
               onClick={open}
               aria-label={t.openSite}
