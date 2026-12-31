@@ -15,3 +15,43 @@ body {
 .navbar-link:hover {
   text-decoration: underline;
 }
+
+.image-gallery {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+.image-gallery__item {
+  margin: 0;
+  min-width: 0;
+}
+
+.image-gallery__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+
+.image-gallery__caption {
+  margin-top: 0.35rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+@media (min-width: 640px) {
+  .image-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .image-gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

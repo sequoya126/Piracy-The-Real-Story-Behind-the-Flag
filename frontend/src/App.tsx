@@ -1,6 +1,7 @@
 import About, { type AboutHandle } from './About'
 import AddReview, { type AddReviewHandle } from './AddReview'
 import ContentSection from './ContentSection'
+import ImageGallery from './ImageGallery'
 import Navbar from './Navbar'
 import Profile, { type ProfileHandle } from './Profile'
 import ScrollIndicator from './scrollbar/ScrollIndicator'
@@ -192,6 +193,13 @@ export default function App() {
     setPhase('done')
   }, [])
 
+  const galleryImages = [
+    {
+      src: '/images/TheTurthAboutPirates_IMG.jpeg',
+      alt: t.galleryImageAlt,
+    },
+  ]
+
   const contentSections = [
     { id: 'history', title: t.history },
     { id: 'myths', title: t.myths },
@@ -231,6 +239,7 @@ export default function App() {
         <section style={contentStyle}>
           <h1>{t.heading}</h1>
           <p>{t.placeholder}</p>
+          <ImageGallery title={t.imageGallery} images={galleryImages} />
           <About ref={aboutRef} />
           <Profile
             ref={profileRef}
