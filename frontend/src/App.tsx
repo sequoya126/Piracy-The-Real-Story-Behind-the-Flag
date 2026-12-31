@@ -1,6 +1,11 @@
 import About, { type AboutHandle } from './About'
+import AddReview, { type AddReviewHandle } from './AddReview'
+import ContentSection from './ContentSection'
+import ImageGallery from './ImageGallery'
 import Navbar from './Navbar'
+import Profile, { type ProfileHandle } from './Profile'
 import ScrollIndicator from './scrollbar/ScrollIndicator'
+import ViewReviews, { type ViewReviewsHandle } from './ViewReviews'
 import AccessibilityControls from './accessibility-essentials/AccessibilityControls'
 import Footer from './accessibility-essentials/Footer'
 import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
@@ -129,9 +134,7 @@ const pageStyle: CSSProperties = {
 const heroStyle: CSSProperties = {
   position: 'relative',
   width: '100%',
-  height: '68vh',
-  minHeight: '20rem',
-  maxHeight: '52rem',
+  height: 'clamp(11rem, 45vw, 34rem)',
   overflow: 'hidden',
   background: 'linear-gradient(180deg, #2a2118 0%, #17120d 100%)',
 }
@@ -178,12 +181,30 @@ const buttonStyle: CSSProperties = {
 
 export default function App() {
   const aboutRef = useRef<AboutHandle>(null)
+  const profileRef = useRef<ProfileHandle>(null)
+  const addReviewRef = useRef<AddReviewHandle>(null)
+  const viewReviewsRef = useRef<ViewReviewsHandle>(null)
   const { t } = useAccessibility()
   const [phase, setPhase] = useState<Phase>('waiting')
 
   const finishOpening = useCallback(() => {
     setPhase('done')
   }, [])
+
+  const galleryImages = [
+    {
+      src: '/images/TheTurthAboutPirates_IMG.jpeg',
+      alt: t.galleryImageAlt,
+    },
+  ]
+
+  const contentSections = [
+    { id: 'history', title: t.history },
+    { id: 'myths', title: t.myths },
+    { id: 'ships', title: t.ships },
+    { id: 'routes', title: t.routes },
+    { id: 'sources', title: t.sources },
+  ]
 
   const open = () => {
     const reduceMotion = window.matchMedia(
@@ -199,7 +220,12 @@ export default function App() {
         style={pageStyle}
         aria-hidden={phase === 'waiting' ? true : undefined}
       >
-        <Navbar onAbout={() => aboutRef.current?.open()} />
+        <Navbar
+          onAbout={() => aboutRef.current?.open()}
+          onProfile={() => profileRef.current?.open()}
+        />
+        <AddReview ref={addReviewRef} />
+        <ViewReviews ref={viewReviewsRef} />
         <section style={heroStyle}>
           <img
             src="/images/TheTurthAboutPirates_IMG.jpeg"
@@ -211,7 +237,33 @@ export default function App() {
         <section style={contentStyle}>
           <h1>{t.heading}</h1>
           <p>{t.placeholder}</p>
+          <ImageGallery
+            title={t.imageGallery}
+            images={galleryImages}
+            emptyMessage={t.noImagesAvailable}
+          />
           <About ref={aboutRef} />
+          <Profile
+            ref={profileRef}
+            onAddReview={() => {
+              profileRef.current?.close()
+              window.requestAnimationFrame(() => addReviewRef.current?.open())
+            }}
+            onViewReviews={() => {
+              profileRef.current?.close()
+              window.requestAnimationFrame(() => viewReviewsRef.current?.open())
+            }}
+          />
+          <div style={{ width: '100%', maxWidth: '48rem' }}>
+            {contentSections.map((section) => (
+              <ContentSection
+                key={section.id}
+                id={section.id}
+                title={section.title}
+                body={t.contentComingSoon}
+              />
+            ))}
+          </div>
         </section>
         <Footer />
       </main>
@@ -223,6 +275,7 @@ export default function App() {
           {phase === 'waiting' && (
             <button
               type="button"
+              className="open-site-button"
               style={buttonStyle}
               onClick={open}
               aria-label={t.openSite}

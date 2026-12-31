@@ -4,6 +4,7 @@ import '../scrollbar.css'
 export default function ScrollIndicator({ active }: { active: boolean }) {
   const trackRef = useRef<HTMLDivElement>(null)
   const thumbRef = useRef<HTMLSpanElement>(null)
+  const lineFillRef = useRef<HTMLSpanElement>(null)
   const [scrollable, setScrollable] = useState(false)
   const [scrolling, setScrolling] = useState(false)
 
@@ -19,6 +20,7 @@ export default function ScrollIndicator({ active }: { active: boolean }) {
     const update = () => {
       const track = trackRef.current
       const thumb = thumbRef.current
+      const lineFill = lineFillRef.current
       const root = document.documentElement
       const body = document.body
       const scrollHeight = Math.max(
@@ -29,8 +31,16 @@ export default function ScrollIndicator({ active }: { active: boolean }) {
       const maxScroll = Math.max(0, scrollHeight - viewport)
       const trackHeight = track?.clientHeight ?? 0
       const hasScroll = trackHeight > 0 && maxScroll > 4
+      const progress =
+        hasScroll && maxScroll > 0
+          ? Math.min(
+              1,
+              Math.max(0, (window.scrollY || root.scrollTop) / maxScroll),
+            )
+          : 0
 
       setScrollable(hasScroll)
+      if (lineFill) lineFill.style.transform = `scaleX(${progress})`
       if (!thumb || trackHeight <= 0) return
 
       if (!hasScroll) {
@@ -42,10 +52,6 @@ export default function ScrollIndicator({ active }: { active: boolean }) {
       const thumbHeight = Math.max(
         28,
         Math.min(trackHeight, (viewport / scrollHeight) * trackHeight),
-      )
-      const progress = Math.min(
-        1,
-        Math.max(0, (window.scrollY || root.scrollTop) / maxScroll),
       )
       const offset = progress * (trackHeight - thumbHeight)
 
@@ -106,18 +112,31 @@ export default function ScrollIndicator({ active }: { active: boolean }) {
   const visible = active && scrollable
 
   return (
-    <div
-      ref={trackRef}
-      className={[
-        'scroll-indicator',
-        visible ? 'is-visible' : '',
-        scrolling ? 'is-scrolling' : '',
-      ]
-        .filter(Boolean)
-        .join(' ')}
-      aria-hidden="true"
-    >
-      <span ref={thumbRef} className="scroll-indicator__thumb" />
-    </div>
+    <>
+      <div
+        className={[
+          'scroll-progress-line',
+          visible ? 'is-visible' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        aria-hidden="true"
+      >
+        <span ref={lineFillRef} className="scroll-progress-line__fill" />
+      </div>
+      <div
+        ref={trackRef}
+        className={[
+          'scroll-indicator',
+          visible ? 'is-visible' : '',
+          scrolling ? 'is-scrolling' : '',
+        ]
+          .filter(Boolean)
+          .join(' ')}
+        aria-hidden="true"
+      >
+        <span ref={thumbRef} className="scroll-indicator__thumb" />
+      </div>
+    </>
   )
 }

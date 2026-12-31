@@ -1,25 +1,17 @@
 import type { CSSProperties } from 'react'
-
-const LABELS = {
-  logo: "Brand",
-  about: "About",
-  cta: "Learn",
-  more: "More",
-  profile: "Profile",
-}
+import { useAccessibility } from './accessibility-essentials/AccessibilityProvider'
 
 const navStyle: CSSProperties = {
-  position: 'fixed',
+  position: 'sticky',
   top: 0,
-  left: 0,
-  right: 0,
   zIndex: 500,
+  width: '100%',
   display: 'flex',
   flexWrap: 'wrap',
   alignItems: 'center',
   justifyContent: 'space-between',
   gap: '0.5rem 1rem',
-  padding: '0.75rem 1rem',
+  padding: '0.75rem 4.75rem 0.75rem 1rem',
   boxSizing: 'border-box',
   background: 'var(--accessibility-bg, #fffaf0)',
   color: 'var(--accessibility-fg, #211a12)',
@@ -54,26 +46,87 @@ const buttonStyle: CSSProperties = {
   cursor: 'pointer',
 }
 
-const ctaStyle: CSSProperties = {
+const brandStyle: CSSProperties = {
+  ...buttonStyle,
+  borderColor: 'transparent',
+  fontWeight: 700,
+}
+
+const linkStyle: CSSProperties = {
   ...itemStyle,
+  color: 'inherit',
+  textDecoration: 'none',
+}
+
+const ctaStyle: CSSProperties = {
+  ...linkStyle,
   borderColor: 'var(--accessibility-accent, currentColor)',
   color: 'var(--accessibility-accent, currentColor)',
   borderRadius: '4px',
 }
 
-export default function Navbar({ onAbout }: { onAbout: () => void }) {
+export default function Navbar({
+  onAbout,
+  onProfile,
+}: {
+  onAbout: () => void
+  onProfile: () => void
+}) {
+  const { t } = useAccessibility()
+
+  const scrollToTop = () => {
+    const reduceMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' })
+  }
+
   return (
-    <nav aria-label="Main navigation" style={navStyle}>
-      <span style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
-        {LABELS.logo}
-      </span>
+    <nav aria-label={t.mainNavigation} style={navStyle}>
+      <button
+        type="button"
+        className="navbar-button"
+        onClick={scrollToTop}
+        aria-label={t.brandHome}
+        style={brandStyle}
+      >
+        {t.brand}
+      </button>
       <div style={itemsStyle}>
-        <button type="button" onClick={onAbout} style={buttonStyle}>
-          {LABELS.about}
+        <button
+          type="button"
+          className="navbar-button"
+          onClick={onAbout}
+          aria-haspopup="dialog"
+          style={buttonStyle}
+        >
+          {t.about}
         </button>
-        <span style={ctaStyle}>{LABELS.cta}</span>
-        <span style={itemStyle}>{LABELS.more}</span>
-        <span style={itemStyle}>{LABELS.profile}</span>
+        <a
+          href="#history"
+          className="navbar-link"
+          aria-label={t.learnAria}
+          style={ctaStyle}
+        >
+          {t.learn}
+        </a>
+        <a
+          href="#sources"
+          className="navbar-link"
+          aria-label={t.moreAria}
+          style={linkStyle}
+        >
+          {t.more}
+        </a>
+        <button
+          type="button"
+          className="navbar-button"
+          onClick={onProfile}
+          aria-haspopup="dialog"
+          style={buttonStyle}
+        >
+          {t.profile}
+        </button>
       </div>
     </nav>
   )
