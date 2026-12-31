@@ -5,3 +5,13 @@ body {
   background: var(--accessibility-bg, #d8c9a3);
   color: var(--accessibility-fg, #211a12);
 }
+
+.navbar-button:focus-visible,
+.navbar-link:focus-visible {
+  outline: 2px solid var(--accessibility-accent, currentColor);
+  outline-offset: 2px;
+}
+
+.navbar-link:hover {
+  text-decoration: underline;
+}

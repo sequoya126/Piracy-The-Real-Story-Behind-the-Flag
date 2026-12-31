@@ -34,6 +34,13 @@ export type Translation = {
   routes: string
   sources: string
   contentComingSoon: string
+  brand: string
+  brandHome: string
+  learn: string
+  learnAria: string
+  more: string
+  moreAria: string
+  mainNavigation: string
   close: string
   footerRights: string
   nightMode: string
@@ -86,6 +93,13 @@ export const translations: Record<Language, Translation> = {
     routes: 'Routes',
     sources: 'Sources',
     contentComingSoon: 'Content coming soon.',
+    brand: 'Brand',
+    brandHome: 'Brand: return to top of page',
+    learn: 'Learn',
+    learnAria: 'Jump to the History section',
+    more: 'More',
+    moreAria: 'Jump to the Sources section',
+    mainNavigation: 'Main navigation',
     close: 'Close',
     footerRights: '© 2026 Sequoya. All rights reserved.',
     nightMode: 'Night mode',
@@ -137,6 +151,13 @@ export const translations: Record<Language, Translation> = {
     routes: 'Itinéraires',
     sources: 'Sources',
     contentComingSoon: 'Contenu à venir.',
+    brand: 'Marque',
+    brandHome: 'Marque : revenir en haut de la page',
+    learn: 'Apprendre',
+    learnAria: 'Aller à la section Histoire',
+    more: 'Plus',
+    moreAria: 'Aller à la section Sources',
+    mainNavigation: 'Navigation principale',
     close: 'Fermer',
     footerRights: '© 2026 Sequoya. Tous droits réservés.',
     nightMode: 'Mode nuit',
