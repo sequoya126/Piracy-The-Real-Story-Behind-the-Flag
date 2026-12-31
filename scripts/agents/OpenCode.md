@@ -1,5 +1,7 @@
 # OpenCode Agent Instructions
 
+These rules apply to OpenCode in addition to the shared rules in `AGENTS.md`.
+
 ## Code quality
 
 - Generate clean, readable code.
@@ -11,7 +13,7 @@
 ## Branches and commits
 
 - Never commit or push directly to `main`.
-- Work only on `ai/queue` unless a ticket explicitly requests another branch.
+- Work only on `ai/opencode`. Do not commit to `ai/copilot`, `ai/queue`, or another agent's branch.
 - Make small, reviewable commits.
 - Report the branch, commit, and changed files when finished.
 
