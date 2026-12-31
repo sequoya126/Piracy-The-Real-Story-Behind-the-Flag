@@ -1,5 +1,6 @@
 import About, { type AboutHandle } from './About'
 import Navbar from './Navbar'
+import Profile, { type ProfileHandle } from './Profile'
 import ScrollIndicator from './scrollbar/ScrollIndicator'
 import AccessibilityControls from './accessibility-essentials/AccessibilityControls'
 import Footer from './accessibility-essentials/Footer'
@@ -178,6 +179,7 @@ const buttonStyle: CSSProperties = {
 
 export default function App() {
   const aboutRef = useRef<AboutHandle>(null)
+  const profileRef = useRef<ProfileHandle>(null)
   const { t } = useAccessibility()
   const [phase, setPhase] = useState<Phase>('waiting')
 
@@ -199,7 +201,10 @@ export default function App() {
         style={pageStyle}
         aria-hidden={phase === 'waiting' ? true : undefined}
       >
-        <Navbar onAbout={() => aboutRef.current?.open()} />
+        <Navbar
+          onAbout={() => aboutRef.current?.open()}
+          onProfile={() => profileRef.current?.open()}
+        />
         <section style={heroStyle}>
           <img
             src="/images/TheTurthAboutPirates_IMG.jpeg"
@@ -212,6 +217,7 @@ export default function App() {
           <h1>{t.heading}</h1>
           <p>{t.placeholder}</p>
           <About ref={aboutRef} />
+          <Profile ref={profileRef} />
         </section>
         <Footer />
       </main>

@@ -9,6 +9,9 @@ export type Translation = {
   about: string
   aboutStory: string
   aboutDisclaimer: string
+  profile: string
+  profilePlaceholder: string
+  features: string
   close: string
   footerRights: string
   nightMode: string
@@ -34,6 +37,9 @@ export const translations: Record<Language, Translation> = {
       'Here are two plain sentences for the About popup of a personal website about the history of pirates:\n\n1.  I’ve spent a lifetime exploring the tales of daring captains and hidden treasures.\n2.  I’m fascinated by the stories of those who sailed the seas and challenged the law.',
     aboutDisclaimer:
       'AI helped write the code and text and find sources. Historical claims are to be checked against cited sources.',
+    profile: 'Profile',
+    profilePlaceholder: 'Your profile and reviews will appear here.',
+    features: 'Features',
     close: 'Close',
     footerRights: '© 2026 Sequoya. All rights reserved.',
     nightMode: 'Night mode',
@@ -58,6 +64,9 @@ export const translations: Record<Language, Translation> = {
       'Voici deux phrases simples pour la fenêtre « À propos » d’un site personnel consacré à l’histoire des pirates :\n\n1.  J’ai passé ma vie à explorer les récits de capitaines audacieux et de trésors cachés.\n2.  Je suis fasciné par les histoires de ceux qui ont navigué sur les mers et défié la loi.',
     aboutDisclaimer:
       'L’IA a aidé à rédiger le code et le texte et à trouver des sources. Les affirmations historiques doivent être vérifiées à l’aide des sources citées.',
+    profile: 'Profil',
+    profilePlaceholder: 'Votre profil et vos avis apparaîtront ici.',
+    features: 'Fonctionnalités',
     close: 'Fermer',
     footerRights: '© 2026 Sequoya. Tous droits réservés.',
     nightMode: 'Mode nuit',

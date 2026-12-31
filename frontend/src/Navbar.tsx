@@ -61,7 +61,13 @@ const ctaStyle: CSSProperties = {
   borderRadius: '4px',
 }
 
-export default function Navbar({ onAbout }: { onAbout: () => void }) {
+export default function Navbar({
+  onAbout,
+  onProfile,
+}: {
+  onAbout: () => void
+  onProfile: () => void
+}) {
   return (
     <nav aria-label="Main navigation" style={navStyle}>
       <span style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>
@@ -73,7 +79,9 @@ export default function Navbar({ onAbout }: { onAbout: () => void }) {
         </button>
         <span style={ctaStyle}>{LABELS.cta}</span>
         <span style={itemStyle}>{LABELS.more}</span>
-        <span style={itemStyle}>{LABELS.profile}</span>
+        <button type="button" onClick={onProfile} style={buttonStyle}>
+          {LABELS.profile}
+        </button>
       </div>
     </nav>
   )
