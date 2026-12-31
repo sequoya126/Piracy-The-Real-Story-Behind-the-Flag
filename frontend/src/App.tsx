@@ -1,5 +1,6 @@
 import About, { type AboutHandle } from './About'
 import AddReview, { type AddReviewHandle } from './AddReview'
+import ContentSection from './ContentSection'
 import Navbar from './Navbar'
 import Profile, { type ProfileHandle } from './Profile'
 import ScrollIndicator from './scrollbar/ScrollIndicator'
@@ -191,6 +192,14 @@ export default function App() {
     setPhase('done')
   }, [])
 
+  const contentSections = [
+    { id: 'history', title: t.history },
+    { id: 'myths', title: t.myths },
+    { id: 'ships', title: t.ships },
+    { id: 'routes', title: t.routes },
+    { id: 'sources', title: t.sources },
+  ]
+
   const open = () => {
     const reduceMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
@@ -234,6 +243,16 @@ export default function App() {
               window.requestAnimationFrame(() => viewReviewsRef.current?.open())
             }}
           />
+          <div style={{ width: '100%', maxWidth: '48rem' }}>
+            {contentSections.map((section) => (
+              <ContentSection
+                key={section.id}
+                id={section.id}
+                title={section.title}
+                body={t.contentComingSoon}
+              />
+            ))}
+          </div>
         </section>
         <Footer />
       </main>

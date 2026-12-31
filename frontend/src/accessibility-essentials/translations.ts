@@ -28,6 +28,12 @@ export type Translation = {
   sampleReviewer: string
   sampleReviewOne: string
   sampleReviewTwo: string
+  history: string
+  myths: string
+  ships: string
+  routes: string
+  sources: string
+  contentComingSoon: string
   close: string
   footerRights: string
   nightMode: string
@@ -74,6 +80,12 @@ export const translations: Record<Language, Translation> = {
       'This is a placeholder review shown until saved reviews are available.',
     sampleReviewTwo:
       'Use Add Review to save your own review on this device.',
+    history: 'History',
+    myths: 'Myths',
+    ships: 'Ships',
+    routes: 'Routes',
+    sources: 'Sources',
+    contentComingSoon: 'Content coming soon.',
     close: 'Close',
     footerRights: '© 2026 Sequoya. All rights reserved.',
     nightMode: 'Night mode',
@@ -119,6 +131,12 @@ export const translations: Record<Language, Translation> = {
       'Ceci est un avis fictif affiché en attendant des avis enregistrés.',
     sampleReviewTwo:
       'Utilisez Ajouter un avis pour enregistrer votre propre avis sur cet appareil.',
+    history: 'Histoire',
+    myths: 'Mythes',
+    ships: 'Navires',
+    routes: 'Itinéraires',
+    sources: 'Sources',
+    contentComingSoon: 'Contenu à venir.',
     close: 'Fermer',
     footerRights: '© 2026 Sequoya. Tous droits réservés.',
     nightMode: 'Mode nuit',
